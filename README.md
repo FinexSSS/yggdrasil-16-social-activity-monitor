@@ -1,64 +1,48 @@
-# Personal Yggdrasil: A Metaphorical Data Visualization
+# Personal Yggdrasil
 
-A SvelteKit + Three.js (Threlte) project that visualizes personal data as a growing “Yggdrasil” tree — a metaphorical garden you can explore.
+Social-media activity shown as a growing 3D world tree. Connect a data source (Facebook), and the
+activity becomes a tree you can explore, set in the nine realms of Norse myth.
+
+**Live:** https://yggdrasil-16-social-activity-monito.vercel.app
+
+## What's in it
+
+| Page | What it does |
+| --- | --- |
+| `/` | The 3D tree scene (Three.js through Threlte), with realm effects, weather, milestones and a leaf progress meter |
+| `/garden` | The garden of trees you have grown, with its history |
+| `/shop` | A tree shop and a realm shop |
+| `/control-panel` | Connected data sources (Facebook) and adding new ones |
+
+Other parts: onboarding and goal selection, a realm journal, and per-realm visual effects for
+Asgard, Midgard, Vanaheim, Alfheim, Svartalfheim, Muspelheim, Niflheim and Helheim.
 
 ## Tech stack
 
-- SvelteKit + Vite
-- Three.js via Threlte
-- Tailwind CSS
-- Supabase (client via `@supabase/supabase-js`)
+SvelteKit, Vite, Three.js via Threlte, Tailwind CSS, Supabase (`@supabase/supabase-js`), deployed
+on Vercel. The database schema is in [`supabase/schema.sql`](supabase/schema.sql).
 
-## Getting started
+## Run locally
 
-### 1) Install dependencies
+The 3D models in `static/model/` are stored with Git LFS, so install
+[Git LFS](https://git-lfs.com) before cloning.
 
 ```sh
 npm install
+npm run dev
 ```
 
-### 2) Configure environment variables
-
-This app requires environment variables for Supabase and Facebook OAuth.
-
-Update the `.env` file with your actual credentials:
-
-- `PUBLIC_SUPABASE_URL` — Your Supabase project URL (from https://app.supabase.com)
-- `PUBLIC_SUPABASE_ANON_KEY` — Your Supabase anonymous key
-- `PUBLIC_FACEBOOK_APP_ID` — Your Facebook App ID (from https://developers.facebook.com/apps)
-
-**Important:** The `.env` file contains placeholder values. Replace them with your actual credentials. Never commit real credentials to version control.
-
-### 3) Run the dev server
+Create a `.env` file (it is git-ignored) with:
 
 ```sh
-npm run dev
+PUBLIC_SUPABASE_URL=        # from your Supabase project settings
+PUBLIC_SUPABASE_ANON_KEY=   # Supabase anon key (public by design; protect data with RLS)
+PUBLIC_FACEBOOK_APP_ID=     # from developers.facebook.com
 ```
 
 ## Scripts
 
-- `npm run dev` — start dev server
-- `npm run build` — build for production
-- `npm run preview` — preview production build
-- `npm run check` — typecheck + Svelte check
-
-## Supabase
-
-The database schema lives in `supabase/schema.sql`.
-
-## Environment Setup
-
-This project uses a `.env` file for configuration. The file is included in the repository with placeholder values to help you get started. Before running the application:
-
-1. Open `.env` and replace all placeholder values with your actual credentials
-2. **Never commit real credentials** - the `.env` file is gitignored to protect your sensitive data
-3. Keep your `.env` file private and secure
-
-### Required Credentials
-
-- **Supabase**: Create a project at [supabase.com](https://supabase.com)
-- **Facebook App**: Create an app at [developers.facebook.com](https://developers.facebook.com)
-
-## Project Title
-
-**Personal Yggdrasil: A Metaphorical Data Visualization**
+- `npm run dev`: start the dev server
+- `npm run build`: build for production
+- `npm run preview`: preview the production build
+- `npm run check`: type-check with svelte-check
